@@ -1,0 +1,12 @@
+{
+  "projects": {
+    "default": "roadreport-402a6"
+  },
+  "targets": {
+    "roadreport-402a6": {
+      "hosting": {
+        "primary": ["roadreport-402a6"]
+      }
+    }
+  }
+}

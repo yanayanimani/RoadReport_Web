@@ -1,0 +1,23 @@
+{
+  "$schema": "https://unpkg.com/knip@latest/schema.json",
+  "entry": [
+    "src/main.jsx",
+    "tests/**/*.mjs",
+    "scripts/**/*.mjs",
+    "vite.config.js"
+  ],
+  "project": [
+    "src/**/*.{js,jsx}",
+    "tests/**/*.mjs",
+    "scripts/**/*.mjs",
+    "vite.config.js"
+  ],
+  "ignore": [
+    ".codex-backup/**",
+    "legacy/**",
+    "tmp/**",
+    "output/**",
+    "dist/**",
+    "node_modules/**"
+  ]
+}

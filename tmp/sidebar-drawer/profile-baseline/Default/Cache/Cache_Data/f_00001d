@@ -1,0 +1,281 @@
+import { createHotContext as __vite__createHotContext } from "/@vite/client";import.meta.hot = __vite__createHotContext("/src/components/MapView.jsx");import __vite__cjsImport0_react_jsxDevRuntime from "/node_modules/.vite/deps/react_jsx-dev-runtime.js?v=5501fc88"; const jsxDEV = __vite__cjsImport0_react_jsxDevRuntime["jsxDEV"];
+import * as RefreshRuntime from "/@react-refresh";
+const inWebWorker = typeof WorkerGlobalScope !== "undefined" && self instanceof WorkerGlobalScope;
+let prevRefreshReg;
+let prevRefreshSig;
+if (import.meta.hot && !inWebWorker) {
+  if (!window.$RefreshReg$) {
+    throw new Error(
+      "@vitejs/plugin-react can't detect preamble. Something is wrong."
+    );
+  }
+  prevRefreshReg = window.$RefreshReg$;
+  prevRefreshSig = window.$RefreshSig$;
+  window.$RefreshReg$ = RefreshRuntime.getRefreshReg("D:/Project/road-accident-cleanup-unused-code/src/components/MapView.jsx");
+  window.$RefreshSig$ = RefreshRuntime.createSignatureFunctionForTransform;
+}
+var _s = $RefreshSig$();
+import { MapContainer, TileLayer, CircleMarker, Popup, useMap } from "/node_modules/.vite/deps/react-leaflet.js?v=5501fc88";
+import __vite__cjsImport4_react from "/node_modules/.vite/deps/react.js?v=5501fc88"; const useEffect = __vite__cjsImport4_react["useEffect"];
+import { MAP_CENTER, STATUS_COLORS, STATUS_LABELS, REPORT_STATUSES, STATUS_HELP } from "/src/lib/constants.js";
+import { formatDate } from "/src/utils/date.js";
+import { place } from "/src/utils/format.js";
+function InvalidateOnMount() {
+  _s();
+  const map = useMap();
+  useEffect(() => {
+    const page = map.getContainer().closest(".rr-page-enter");
+    const invalidate = () => map.invalidateSize({ pan: false });
+    const t = setTimeout(invalidate, page ? 250 : 120);
+    const onEnterEnd = (event) => {
+      if (event.target !== page || event.animationName !== "rr-page-enter") return;
+      clearTimeout(t);
+      invalidate();
+    };
+    page?.addEventListener("animationend", onEnterEnd);
+    return () => {
+      clearTimeout(t);
+      page?.removeEventListener("animationend", onEnterEnd);
+    };
+  }, [map]);
+  return null;
+}
+_s(InvalidateOnMount, "IoceErwr5KVGS9kN4RQ1bOkYMAg=", false, function() {
+  return [useMap];
+});
+_c = InvalidateOnMount;
+function ReportPopup({ report }) {
+  return /* @__PURE__ */ jsxDEV(Popup, { children: [
+    /* @__PURE__ */ jsxDEV("strong", { children: report.report_code || "Report" }, void 0, false, {
+      fileName: "D:/Project/road-accident-cleanup-unused-code/src/components/MapView.jsx",
+      lineNumber: 57,
+      columnNumber: 7
+    }, this),
+    /* @__PURE__ */ jsxDEV("br", {}, void 0, false, {
+      fileName: "D:/Project/road-accident-cleanup-unused-code/src/components/MapView.jsx",
+      lineNumber: 58,
+      columnNumber: 7
+    }, this),
+    formatDate(report.accident_date),
+    " · ",
+    STATUS_LABELS[report.status] || report.status,
+    /* @__PURE__ */ jsxDEV("br", {}, void 0, false, {
+      fileName: "D:/Project/road-accident-cleanup-unused-code/src/components/MapView.jsx",
+      lineNumber: 60,
+      columnNumber: 7
+    }, this),
+    place(report)
+  ] }, void 0, true, {
+    fileName: "D:/Project/road-accident-cleanup-unused-code/src/components/MapView.jsx",
+    lineNumber: 56,
+    columnNumber: 5
+  }, this);
+}
+_c2 = ReportPopup;
+export function PointsMap({ reports = [], height = 380, center }) {
+  const pts = reports.filter((r) => r.latitude && r.longitude);
+  const middle = center || (pts[0] ? [pts[0].latitude, pts[0].longitude] : MAP_CENTER);
+  return /* @__PURE__ */ jsxDEV("div", { className: "map-box", style: { height }, children: /* @__PURE__ */ jsxDEV(MapContainer, { center: middle, zoom: 11, style: { height: "100%", width: "100%" }, scrollWheelZoom: true, children: [
+    /* @__PURE__ */ jsxDEV(
+      TileLayer,
+      {
+        attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+        url: "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+      },
+      void 0,
+      false,
+      {
+        fileName: "D:/Project/road-accident-cleanup-unused-code/src/components/MapView.jsx",
+        lineNumber: 77,
+        columnNumber: 9
+      },
+      this
+    ),
+    /* @__PURE__ */ jsxDEV(InvalidateOnMount, {}, void 0, false, {
+      fileName: "D:/Project/road-accident-cleanup-unused-code/src/components/MapView.jsx",
+      lineNumber: 81,
+      columnNumber: 9
+    }, this),
+    pts.map(
+      (r) => /* @__PURE__ */ jsxDEV(
+        CircleMarker,
+        {
+          center: [r.latitude, r.longitude],
+          radius: 8,
+          pathOptions: {
+            color: STATUS_COLORS[r.status] || "#6c757d",
+            fillColor: STATUS_COLORS[r.status] || "#6c757d",
+            fillOpacity: 0.85,
+            weight: 2
+          },
+          children: /* @__PURE__ */ jsxDEV(ReportPopup, { report: r }, void 0, false, {
+            fileName: "D:/Project/road-accident-cleanup-unused-code/src/components/MapView.jsx",
+            lineNumber: 94,
+            columnNumber: 13
+          }, this)
+        },
+        r.id,
+        false,
+        {
+          fileName: "D:/Project/road-accident-cleanup-unused-code/src/components/MapView.jsx",
+          lineNumber: 83,
+          columnNumber: 9
+        },
+        this
+      )
+    )
+  ] }, void 0, true, {
+    fileName: "D:/Project/road-accident-cleanup-unused-code/src/components/MapView.jsx",
+    lineNumber: 76,
+    columnNumber: 7
+  }, this) }, void 0, false, {
+    fileName: "D:/Project/road-accident-cleanup-unused-code/src/components/MapView.jsx",
+    lineNumber: 75,
+    columnNumber: 5
+  }, this);
+}
+_c3 = PointsMap;
+export function OnePinMap({ report, height = 300 }) {
+  if (!report?.latitude || !report?.longitude) {
+    return /* @__PURE__ */ jsxDEV("p", { className: "text-secondary", children: "No location was pinned for this report." }, void 0, false, {
+      fileName: "D:/Project/road-accident-cleanup-unused-code/src/components/MapView.jsx",
+      lineNumber: 105,
+      columnNumber: 12
+    }, this);
+  }
+  return /* @__PURE__ */ jsxDEV("div", { className: "map-box", style: { height }, children: /* @__PURE__ */ jsxDEV(
+    MapContainer,
+    {
+      center: [report.latitude, report.longitude],
+      zoom: 16,
+      style: { height: "100%", width: "100%" },
+      scrollWheelZoom: true,
+      children: [
+        /* @__PURE__ */ jsxDEV(
+          TileLayer,
+          {
+            attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+            url: "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+          },
+          void 0,
+          false,
+          {
+            fileName: "D:/Project/road-accident-cleanup-unused-code/src/components/MapView.jsx",
+            lineNumber: 115,
+            columnNumber: 9
+          },
+          this
+        ),
+        /* @__PURE__ */ jsxDEV(InvalidateOnMount, {}, void 0, false, {
+          fileName: "D:/Project/road-accident-cleanup-unused-code/src/components/MapView.jsx",
+          lineNumber: 119,
+          columnNumber: 9
+        }, this),
+        /* @__PURE__ */ jsxDEV(
+          CircleMarker,
+          {
+            center: [report.latitude, report.longitude],
+            radius: 10,
+            pathOptions: {
+              color: STATUS_COLORS[report.status] || "#e4572e",
+              fillColor: STATUS_COLORS[report.status] || "#e4572e",
+              fillOpacity: 0.9,
+              weight: 3
+            },
+            children: /* @__PURE__ */ jsxDEV(ReportPopup, { report }, void 0, false, {
+              fileName: "D:/Project/road-accident-cleanup-unused-code/src/components/MapView.jsx",
+              lineNumber: 130,
+              columnNumber: 11
+            }, this)
+          },
+          void 0,
+          false,
+          {
+            fileName: "D:/Project/road-accident-cleanup-unused-code/src/components/MapView.jsx",
+            lineNumber: 120,
+            columnNumber: 9
+          },
+          this
+        ),
+        report.arrival_latitude && /* @__PURE__ */ jsxDEV(
+          CircleMarker,
+          {
+            center: [report.arrival_latitude, report.arrival_longitude],
+            radius: 9,
+            pathOptions: { color: "#f2b705", fillColor: "#f2b705", fillOpacity: 0.85, weight: 2 },
+            children: /* @__PURE__ */ jsxDEV(Popup, { children: "Officer arrival point" }, void 0, false, {
+              fileName: "D:/Project/road-accident-cleanup-unused-code/src/components/MapView.jsx",
+              lineNumber: 138,
+              columnNumber: 13
+            }, this)
+          },
+          void 0,
+          false,
+          {
+            fileName: "D:/Project/road-accident-cleanup-unused-code/src/components/MapView.jsx",
+            lineNumber: 133,
+            columnNumber: 9
+          },
+          this
+        )
+      ]
+    },
+    void 0,
+    true,
+    {
+      fileName: "D:/Project/road-accident-cleanup-unused-code/src/components/MapView.jsx",
+      lineNumber: 109,
+      columnNumber: 7
+    },
+    this
+  ) }, void 0, false, {
+    fileName: "D:/Project/road-accident-cleanup-unused-code/src/components/MapView.jsx",
+    lineNumber: 108,
+    columnNumber: 5
+  }, this);
+}
+_c4 = OnePinMap;
+export function MapLegend() {
+  const keys = REPORT_STATUSES;
+  return /* @__PURE__ */ jsxDEV("p", { className: "small text-secondary mt-2 mb-0", children: keys.map(
+    (k) => /* @__PURE__ */ jsxDEV("span", { className: "me-3", title: STATUS_HELP[k], children: [
+      /* @__PURE__ */ jsxDEV("span", { className: "legend-dot", style: { background: STATUS_COLORS[k] } }, void 0, false, {
+        fileName: "D:/Project/road-accident-cleanup-unused-code/src/components/MapView.jsx",
+        lineNumber: 153,
+        columnNumber: 11
+      }, this),
+      STATUS_LABELS[k]
+    ] }, k, true, {
+      fileName: "D:/Project/road-accident-cleanup-unused-code/src/components/MapView.jsx",
+      lineNumber: 152,
+      columnNumber: 7
+    }, this)
+  ) }, void 0, false, {
+    fileName: "D:/Project/road-accident-cleanup-unused-code/src/components/MapView.jsx",
+    lineNumber: 150,
+    columnNumber: 5
+  }, this);
+}
+_c5 = MapLegend;
+var _c, _c2, _c3, _c4, _c5;
+$RefreshReg$(_c, "InvalidateOnMount");
+$RefreshReg$(_c2, "ReportPopup");
+$RefreshReg$(_c3, "PointsMap");
+$RefreshReg$(_c4, "OnePinMap");
+$RefreshReg$(_c5, "MapLegend");
+if (import.meta.hot && !inWebWorker) {
+  window.$RefreshReg$ = prevRefreshReg;
+  window.$RefreshSig$ = prevRefreshSig;
+}
+if (import.meta.hot && !inWebWorker) {
+  RefreshRuntime.__hmr_import(import.meta.url).then((currentExports) => {
+    RefreshRuntime.registerExportsForReactRefresh("D:/Project/road-accident-cleanup-unused-code/src/components/MapView.jsx", currentExports);
+    import.meta.hot.accept((nextExports) => {
+      if (!nextExports) return;
+      const invalidateMessage = RefreshRuntime.validateRefreshBoundaryAndEnqueueUpdate("D:/Project/road-accident-cleanup-unused-code/src/components/MapView.jsx", currentExports, nextExports);
+      if (invalidateMessage) import.meta.hot.invalidate(invalidateMessage);
+    });
+  });
+}
+
+//# sourceMappingURL=data:application/json;base64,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QUE7QUFBQTtBQUFBLGFBQXFFO0FBQUEsTUFDcEVwRCxjQUFjb0QsQ0FBQztBQUFBLFNBRlBBLEdBQVg7QUFBQTtBQUFBO0FBQUE7QUFBQSxXQUdBO0FBQUEsRUFDRCxLQU5IO0FBQUE7QUFBQTtBQUFBO0FBQUEsU0FPQTtBQUVKO0FBQUNFLE1BWmVKO0FBQVMsSUFBQUssSUFBQTNCLEtBQUFpQixLQUFBSSxLQUFBSztBQUFBLGFBQUFDLElBQUE7QUFBQSxhQUFBM0IsS0FBQTtBQUFBLGFBQUFpQixLQUFBO0FBQUEsYUFBQUksS0FBQTtBQUFBLGFBQUFLLEtBQUEiLCJuYW1lcyI6WyJNYXBDb250YWluZXIiLCJUaWxlTGF5ZXIiLCJDaXJjbGVNYXJrZXIiLCJQb3B1cCIsInVzZU1hcCIsInVzZUVmZmVjdCIsIk1BUF9DRU5URVIiLCJTVEFUVVNfQ09MT1JTIiwiU1RBVFVTX0xBQkVMUyIsIlJFUE9SVF9TVEFUVVNFUyIsIlNUQVRVU19IRUxQIiwiZm9ybWF0RGF0ZSIsInBsYWNlIiwiSW52YWxpZGF0ZU9uTW91bnQiLCJfcyIsIm1hcCIsInBhZ2UiLCJnZXRDb250YWluZXIiLCJjbG9zZXN0IiwiaW52YWxpZGF0ZSIsImludmFsaWRhdGVTaXplIiwicGFuIiwidCIsInNldFRpbWVvdXQiLCJvbkVudGVyRW5kIiwiZXZlbnQiLCJ0YXJnZXQiLCJhbmltYXRpb25OYW1lIiwiY2xlYXJUaW1lb3V0IiwiYWRkRXZlbnRMaXN0ZW5lciIsInJlbW92ZUV2ZW50TGlzdGVuZXIiLCJSZXBvcnRQb3B1cCIsInJlcG9ydCIsInJlcG9ydF9jb2RlIiwiYWNjaWRlbnRfZGF0ZSIsInN0YXR1cyIsIl9jMiIsIlBvaW50c01hcCIsInJlcG9ydHMiLCJoZWlnaHQiLCJjZW50ZXIiLCJwdHMiLCJmaWx0ZXIiLCJyIiwibGF0aXR1ZGUiLCJsb25naXR1ZGUiLCJtaWRkbGUiLCJ3aWR0aCIsImNvbG9yIiwiZmlsbENvbG9yIiwiZmlsbE9wYWNpdHkiLCJ3ZWlnaHQiLCJpZCIsIl9jMyIsIk9uZVBpbk1hcCIsImFycml2YWxfbGF0aXR1ZGUiLCJhcnJpdmFsX2xvbmdpdHVkZSIsIl9jNCIsIk1hcExlZ2VuZCIsImtleXMiLCJrIiwiYmFja2dyb3VuZCIsIl9jNSIsIl9jIl0sImlnbm9yZUxpc3QiOltdLCJzb3VyY2VzIjpbIk1hcFZpZXcuanN4Il0sInNvdXJjZXNDb250ZW50IjpbIi8qKlxuICogTGVhZmxldCBtYXAgd3JhcHBlcnMgKHJlYWN0LWxlYWZsZXQpLlxuICpcbiAqIFJlcGxhY2VzIGpzL21hcC5qcywgd2hpY2ggZHJldyBjb2xvdXJlZCBjaXJjbGUgbWFya2VycyBhbmQgcG9wdXBzLiBQaW5cbiAqIGNvbG91cnMgc3RpbGwgY29tZSBmcm9tIFNUQVRVU19DT0xPUlMuXG4gKi9cbmltcG9ydCB7IE1hcENvbnRhaW5lciwgVGlsZUxheWVyLCBDaXJjbGVNYXJrZXIsIFBvcHVwLCB1c2VNYXAgfSBmcm9tICdyZWFjdC1sZWFmbGV0J1xuaW1wb3J0IHsgdXNlRWZmZWN0IH0gZnJvbSAncmVhY3QnXG5pbXBvcnQgeyBNQVBfQ0VOVEVSLCBTVEFUVVNfQ09MT1JTLCBTVEFUVVNfTEFCRUxTLCBSRVBPUlRfU1RBVFVTRVMsIFNUQVRVU19IRUxQIH0gZnJvbSAnLi4vbGliL2NvbnN0YW50cy5qcydcbmltcG9ydCB7IGZvcm1hdERhdGUgfSBmcm9tICcuLi91dGlscy9kYXRlLmpzJ1xuaW1wb3J0IHsgcGxhY2UgfSBmcm9tICcuLi91dGlscy9mb3JtYXQuanMnXG5cbi8qKiBLZWVwIHRoZSBtYXAgc2l6ZWQgY29ycmVjdGx5IHdoZW4gaXQgbW91bnRzIGluc2lkZSBhIGZsZXgvZ3JpZCBwYW5lbC4gKi9cbmZ1bmN0aW9uIEludmFsaWRhdGVPbk1vdW50KCkge1xuICBjb25zdCBtYXAgPSB1c2VNYXAoKVxuICB1c2VFZmZlY3QoKCkgPT4ge1xuICAgIGNvbnN0IHBhZ2UgPSBtYXAuZ2V0Q29udGFpbmVyKCkuY2xvc2VzdCgnLnJyLXBhZ2UtZW50ZXInKVxuICAgIGNvbnN0IGludmFsaWRhdGUgPSAoKSA9PiBtYXAuaW52YWxpZGF0ZVNpemUoeyBwYW46IGZhbHNlIH0pXG4gICAgLy8gQWxzbyBjb3ZlcnMgcmVkdWNlZCBtb3Rpb24sIGxhdGUgZGF0YSwgYW5kIGEgbWlzc2luZyBhbmltYXRpb25lbmQgZXZlbnQuXG4gICAgY29uc3QgdCA9IHNldFRpbWVvdXQoaW52YWxpZGF0ZSwgcGFnZSA/IDI1MCA6IDEyMClcbiAgICBjb25zdCBvbkVudGVyRW5kID0gKGV2ZW50KSA9PiB7XG4gICAgICBpZiAoZXZlbnQudGFyZ2V0ICE9PSBwYWdlIHx8IGV2ZW50LmFuaW1hdGlvbk5hbWUgIT09ICdyci1wYWdlLWVudGVyJykgcmV0dXJuXG4gICAgICBjbGVhclRpbWVvdXQodClcbiAgICAgIGludmFsaWRhdGUoKVxuICAgIH1cbiAgICBwYWdlPy5hZGRFdmVudExpc3RlbmVyKCdhbmltYXRpb25lbmQnLCBvbkVudGVyRW5kKVxuICAgIHJldHVybiAoKSA9PiB7XG4gICAgICBjbGVhclRpbWVvdXQodClcbiAgICAgIHBhZ2U/LnJlbW92ZUV2ZW50TGlzdGVuZXIoJ2FuaW1hdGlvbmVuZCcsIG9uRW50ZXJFbmQpXG4gICAgfVxuICB9LCBbbWFwXSlcbiAgcmV0dXJuIG51bGxcbn1cblxuZnVuY3Rpb24gUmVwb3J0UG9wdXAoeyByZXBvcnQgfSkge1xuICByZXR1cm4gKFxuICAgIDxQb3B1cD5cbiAgICAgIDxzdHJvbmc+e3JlcG9ydC5yZXBvcnRfY29kZSB8fCAnUmVwb3J0J308L3N0cm9uZz5cbiAgICAgIDxiciAvPlxuICAgICAge2Zvcm1hdERhdGUocmVwb3J0LmFjY2lkZW50X2RhdGUpfSDCtyB7U1RBVFVTX0xBQkVMU1tyZXBvcnQuc3RhdHVzXSB8fCByZXBvcnQuc3RhdHVzfVxuICAgICAgPGJyIC8+XG4gICAgICB7cGxhY2UocmVwb3J0KX1cbiAgICA8L1BvcHVwPlxuICApXG59XG5cbi8qKlxuICogQWxsIHJlcG9ydCBwaW5zIGZvciB0aGUgZGFzaGJvYXJkIG1hcC5cbiAqIEBwYXJhbSB7e3JlcG9ydHM6QXJyYXksIGhlaWdodD86bnVtYmVyLCBjZW50ZXI/OltudW1iZXIsbnVtYmVyXX19IHByb3BzXG4gKi9cbmV4cG9ydCBmdW5jdGlvbiBQb2ludHNNYXAoeyByZXBvcnRzID0gW10sIGhlaWdodCA9IDM4MCwgY2VudGVyIH0pIHtcbiAgY29uc3QgcHRzID0gcmVwb3J0cy5maWx0ZXIoKHIpID0+IHIubGF0aXR1ZGUgJiYgci5sb25naXR1ZGUpXG4gIGNvbnN0IG1pZGRsZSA9IGNlbnRlciB8fCAocHRzWzBdID8gW3B0c1swXS5sYXRpdHVkZSwgcHRzWzBdLmxvbmdpdHVkZV0gOiBNQVBfQ0VOVEVSKVxuXG4gIHJldHVybiAoXG4gICAgPGRpdiBjbGFzc05hbWU9XCJtYXAtYm94XCIgc3R5bGU9e3sgaGVpZ2h0IH19PlxuICAgICAgPE1hcENvbnRhaW5lciBjZW50ZXI9e21pZGRsZX0gem9vbT17MTF9IHN0eWxlPXt7IGhlaWdodDogJzEwMCUnLCB3aWR0aDogJzEwMCUnIH19IHNjcm9sbFdoZWVsWm9vbT5cbiAgICAgICAgPFRpbGVMYXllclxuICAgICAgICAgIGF0dHJpYnV0aW9uPScmY29weTsgPGEgaHJlZj1cImh0dHBzOi8vd3d3Lm9wZW5zdHJlZXRtYXAub3JnL2NvcHlyaWdodFwiPk9wZW5TdHJlZXRNYXA8L2E+J1xuICAgICAgICAgIHVybD1cImh0dHBzOi8ve3N9LnRpbGUub3BlbnN0cmVldG1hcC5vcmcve3p9L3t4fS97eX0ucG5nXCJcbiAgICAgICAgLz5cbiAgICAgICAgPEludmFsaWRhdGVPbk1vdW50IC8+XG4gICAgICAgIHtwdHMubWFwKChyKSA9PiAoXG4gICAgICAgICAgPENpcmNsZU1hcmtlclxuICAgICAgICAgICAga2V5PXtyLmlkfVxuICAgICAgICAgICAgY2VudGVyPXtbci5sYXRpdHVkZSwgci5sb25naXR1ZGVdfVxuICAgICAgICAgICAgcmFkaXVzPXs4fVxuICAgICAgICAgICAgcGF0aE9wdGlvbnM9e3tcbiAgICAgICAgICAgICAgY29sb3I6IFNUQVRVU19DT0xPUlNbci5zdGF0dXNdIHx8ICcjNmM3NTdkJyxcbiAgICAgICAgICAgICAgZmlsbENvbG9yOiBTVEFUVVNfQ09MT1JTW3Iuc3RhdHVzXSB8fCAnIzZjNzU3ZCcsXG4gICAgICAgICAgICAgIGZpbGxPcGFjaXR5OiAwLjg1LFxuICAgICAgICAgICAgICB3ZWlnaHQ6IDIsXG4gICAgICAgICAgICB9fVxuICAgICAgICAgID5cbiAgICAgICAgICAgIDxSZXBvcnRQb3B1cCByZXBvcnQ9e3J9IC8+XG4gICAgICAgICAgPC9DaXJjbGVNYXJrZXI+XG4gICAgICAgICkpfVxuICAgICAgPC9NYXBDb250YWluZXI+XG4gICAgPC9kaXY+XG4gIClcbn1cblxuLyoqIFNpbmdsZS1waW4gbWFwIGZvciB0aGUgcmVwb3J0IGRldGFpbCBwYWdlLiAqL1xuZXhwb3J0IGZ1bmN0aW9uIE9uZVBpbk1hcCh7IHJlcG9ydCwgaGVpZ2h0ID0gMzAwIH0pIHtcbiAgaWYgKCFyZXBvcnQ/LmxhdGl0dWRlIHx8ICFyZXBvcnQ/LmxvbmdpdHVkZSkge1xuICAgIHJldHVybiA8cCBjbGFzc05hbWU9XCJ0ZXh0LXNlY29uZGFyeVwiPk5vIGxvY2F0aW9uIHdhcyBwaW5uZWQgZm9yIHRoaXMgcmVwb3J0LjwvcD5cbiAgfVxuICByZXR1cm4gKFxuICAgIDxkaXYgY2xhc3NOYW1lPVwibWFwLWJveFwiIHN0eWxlPXt7IGhlaWdodCB9fT5cbiAgICAgIDxNYXBDb250YWluZXJcbiAgICAgICAgY2VudGVyPXtbcmVwb3J0LmxhdGl0dWRlLCByZXBvcnQubG9uZ2l0dWRlXX1cbiAgICAgICAgem9vbT17MTZ9XG4gICAgICAgIHN0eWxlPXt7IGhlaWdodDogJzEwMCUnLCB3aWR0aDogJzEwMCUnIH19XG4gICAgICAgIHNjcm9sbFdoZWVsWm9vbVxuICAgICAgPlxuICAgICAgICA8VGlsZUxheWVyXG4gICAgICAgICAgYXR0cmlidXRpb249JyZjb3B5OyA8YSBocmVmPVwiaHR0cHM6Ly93d3cub3BlbnN0cmVldG1hcC5vcmcvY29weXJpZ2h0XCI+T3BlblN0cmVldE1hcDwvYT4nXG4gICAgICAgICAgdXJsPVwiaHR0cHM6Ly97c30udGlsZS5vcGVuc3RyZWV0bWFwLm9yZy97en0ve3h9L3t5fS5wbmdcIlxuICAgICAgICAvPlxuICAgICAgICA8SW52YWxpZGF0ZU9uTW91bnQgLz5cbiAgICAgICAgPENpcmNsZU1hcmtlclxuICAgICAgICAgIGNlbnRlcj17W3JlcG9ydC5sYXRpdHVkZSwgcmVwb3J0LmxvbmdpdHVkZV19XG4gICAgICAgICAgcmFkaXVzPXsxMH1cbiAgICAgICAgICBwYXRoT3B0aW9ucz17e1xuICAgICAgICAgICAgY29sb3I6IFNUQVRVU19DT0xPUlNbcmVwb3J0LnN0YXR1c10gfHwgJyNlNDU3MmUnLFxuICAgICAgICAgICAgZmlsbENvbG9yOiBTVEFUVVNfQ09MT1JTW3JlcG9ydC5zdGF0dXNdIHx8ICcjZTQ1NzJlJyxcbiAgICAgICAgICAgIGZpbGxPcGFjaXR5OiAwLjksXG4gICAgICAgICAgICB3ZWlnaHQ6IDMsXG4gICAgICAgICAgfX1cbiAgICAgICAgPlxuICAgICAgICAgIDxSZXBvcnRQb3B1cCByZXBvcnQ9e3JlcG9ydH0gLz5cbiAgICAgICAgPC9DaXJjbGVNYXJrZXI+XG4gICAgICAgIHtyZXBvcnQuYXJyaXZhbF9sYXRpdHVkZSAmJiAoXG4gICAgICAgICAgPENpcmNsZU1hcmtlclxuICAgICAgICAgICAgY2VudGVyPXtbcmVwb3J0LmFycml2YWxfbGF0aXR1ZGUsIHJlcG9ydC5hcnJpdmFsX2xvbmdpdHVkZV19XG4gICAgICAgICAgICByYWRpdXM9ezl9XG4gICAgICAgICAgICBwYXRoT3B0aW9ucz17eyBjb2xvcjogJyNmMmI3MDUnLCBmaWxsQ29sb3I6ICcjZjJiNzA1JywgZmlsbE9wYWNpdHk6IDAuODUsIHdlaWdodDogMiB9fVxuICAgICAgICAgID5cbiAgICAgICAgICAgIDxQb3B1cD5PZmZpY2VyIGFycml2YWwgcG9pbnQ8L1BvcHVwPlxuICAgICAgICAgIDwvQ2lyY2xlTWFya2VyPlxuICAgICAgICApfVxuICAgICAgPC9NYXBDb250YWluZXI+XG4gICAgPC9kaXY+XG4gIClcbn1cblxuLyoqIENvbG91ciBsZWdlbmQgdW5kZXIgdGhlIGRhc2hib2FyZCBtYXAuICovXG5leHBvcnQgZnVuY3Rpb24gTWFwTGVnZW5kKCkge1xuICBjb25zdCBrZXlzID0gUkVQT1JUX1NUQVRVU0VTXG4gIHJldHVybiAoXG4gICAgPHAgY2xhc3NOYW1lPVwic21hbGwgdGV4dC1zZWNvbmRhcnkgbXQtMiBtYi0wXCI+XG4gICAgICB7a2V5cy5tYXAoKGspID0+IChcbiAgICAgICAgPHNwYW4ga2V5PXtrfSBjbGFzc05hbWU9XCJtZS0zXCIgdGl0bGU9e1NUQVRVU19IRUxQW2tdfT5cbiAgICAgICAgICA8c3BhbiBjbGFzc05hbWU9XCJsZWdlbmQtZG90XCIgc3R5bGU9e3sgYmFja2dyb3VuZDogU1RBVFVTX0NPTE9SU1trXSB9fSAvPlxuICAgICAgICAgIHtTVEFUVVNfTEFCRUxTW2tdfVxuICAgICAgICA8L3NwYW4+XG4gICAgICApKX1cbiAgICA8L3A+XG4gIClcbn1cbiJdLCJmaWxlIjoiRDovUHJvamVjdC9yb2FkLWFjY2lkZW50LWNsZWFudXAtdW51c2VkLWNvZGUvc3JjL2NvbXBvbmVudHMvTWFwVmlldy5qc3gifQ==
